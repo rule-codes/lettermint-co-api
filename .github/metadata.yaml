@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "Lettermint's sending API for Swift: the request that sends one letter."
+topics:
+  - standards
+  - email
+  - lettermint
+homepage: "https://rule.codes"
+readme:
+  family: L
+layer: standards
