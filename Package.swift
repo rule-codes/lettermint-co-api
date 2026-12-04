@@ -12,21 +12,21 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Lettermint", targets: ["Lettermint"])
+        .library(name: "Lettermint API", targets: ["Lettermint API"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main")
     ],
     targets: [
         .target(
-            name: "Lettermint",
+            name: "Lettermint API",
             dependencies: [
                 .product(name: "RFC 8259", package: "ietf-rfc-8259")
             ]
         ),
         .testTarget(
-            name: "Lettermint Tests",
-            dependencies: [.target(name: "Lettermint")]
+            name: "Lettermint API Tests",
+            dependencies: [.target(name: "Lettermint API")]
         ),
     ],
     swiftLanguageModes: [.v6]

@@ -1,4 +1,4 @@
-import Lettermint
+import Lettermint_API
 import Testing
 
 @Suite
