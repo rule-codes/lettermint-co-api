@@ -1,4 +1,4 @@
-public import RFC_8259
+public import IETF_RFC_8259
 
 extension Lettermint {
     /// The body of a request to send one letter: `POST /v1/send`, as JSON.

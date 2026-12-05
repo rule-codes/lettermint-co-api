@@ -21,7 +21,7 @@ let package = Package(
         .target(
             name: "Lettermint API",
             dependencies: [
-                .product(name: "RFC 8259", package: "ietf-rfc-8259")
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259")
             ]
         ),
         .testTarget(
