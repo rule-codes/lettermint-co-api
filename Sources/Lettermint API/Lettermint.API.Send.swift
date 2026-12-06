@@ -1,6 +1,6 @@
 public import IETF_RFC_8259
 
-extension Lettermint {
+extension Lettermint.API {
     /// The body of a request to send one letter: `POST /v1/send`, as JSON.
     public struct Send: Sendable, Hashable {
         /// The sender, an address on a domain the project has verified, with or without a display name:
@@ -32,7 +32,7 @@ extension Lettermint {
     }
 }
 
-extension Lettermint.Send {
+extension Lettermint.API.Send {
     /// The method and path the body is sent to.
     public static let method = "POST"
     public static let path = "/v1/send"
