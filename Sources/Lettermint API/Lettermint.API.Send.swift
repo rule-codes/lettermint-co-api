@@ -1,24 +1,17 @@
 public import IETF_RFC_8259
 
 extension Lettermint.API {
-    /// The body of a request to send one letter: `POST /v1/send`, as JSON.
     public struct Send: Sendable, Hashable {
-        /// The sender, an address on a domain the project has verified, with or without a display name:
-        /// `Name <name@example.com>`.
         public let from: String
 
-        /// The recipients' addresses.
         public let to: [String]
 
         public let subject: String
 
-        /// The plain text body.
         public let text: String?
 
-        /// The HTML body.
         public let html: String?
 
-        /// The address replies go to, when it is not the sender.
         public let replyTo: String?
 
         public init(from: String, to: [String], subject: String, text: String? = nil, html: String? = nil, replyTo: String? = nil) {
@@ -33,11 +26,9 @@ extension Lettermint.API {
 }
 
 extension Lettermint.API.Send {
-    /// The method and path the body is sent to.
     public static let method = "POST"
     public static let path = "/v1/send"
 
-    /// The body as a JSON value. A field without a value is left out.
     public var json: IETF.RFC.`8259`.Value {
         var fields: [(key: String, value: IETF.RFC.`8259`.Value)] = [
             ("from", .string(from)),
@@ -50,6 +41,5 @@ extension Lettermint.API.Send {
         return .object(.init(fields))
     }
 
-    /// The body as UTF-8 JSON bytes.
     public var bytes: [UInt8] { IETF.RFC.`8259`.Encode.encode(json) }
 }
