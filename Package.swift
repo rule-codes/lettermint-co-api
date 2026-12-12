@@ -15,19 +15,16 @@ let package = Package(
         .library(name: "Lettermint API", targets: ["Lettermint API"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main")
+        .package(url: "https://github.com/rule-codes/lettermint", branch: "main", traits: ["HTTPClient"])
     ],
     targets: [
         .target(
             name: "Lettermint API",
             dependencies: [
-                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259")
+                .product(name: "Lettermint", package: "lettermint"),
+                .product(name: "Lettermint HTTP Client", package: "lettermint"),
             ]
-        ),
-        .testTarget(
-            name: "Lettermint API Tests",
-            dependencies: [.target(name: "Lettermint API")]
-        ),
+        )
     ],
     swiftLanguageModes: [.v6]
 )
